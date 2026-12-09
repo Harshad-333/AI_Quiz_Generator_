@@ -1,0 +1,20 @@
+OPERATING SYSTEMS — PROCESS SYNCHRONIZATION & DEADLOCKS
+
+1. Process States and PCB
+A process transitions through New, Ready, Running, Waiting, and Terminated states. The Operating System maintains process metadata in a Process Control Block (PCB), storing the Process ID (PID), program counter, CPU registers, memory-management limits, and scheduling priority.
+
+2. CPU Scheduling Algorithms
+- First-Come, First-Served (FCFS): Non-preemptive queue; susceptible to the Convoy Effect when a long CPU-bound process delays shorter processes.
+- Shortest Job First (SJF): Minimizes average waiting time; can be preemptive (Shortest Remaining Time First) or non-preemptive.
+- Round Robin (RR): Preemptive time-sharing algorithm using a fixed time quantum; balances response time and context-switch overhead.
+
+3. Deadlock Characterization (Coffman Conditions)
+A deadlock occurs only if all four conditions hold simultaneously:
+- Mutual Exclusion: At least one resource is held in a non-shareable mode.
+- Hold and Wait: A process holds at least one resource while waiting for additional resources held by others.
+- No Preemption: Resources cannot be forcibly taken from a process; they must be released voluntarily.
+- Circular Wait: A closed chain of processes exists where each process waits for a resource held by the next process in the chain.
+
+4. Deadlock Handling
+- Prevention: Invalidate at least one of the four Coffman conditions.
+- Avoidance: Use the Banker's Algorithm to ensure the system never enters an unsafe state.
